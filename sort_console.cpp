@@ -2,27 +2,17 @@
 #include <vector>
 #include <algorithm>
 #include <random>
-#ifdef _WIN32
 #include <windows.h> 
-#else
-#include <unistd.h>  
-#endif
 using namespace std;
 
+// Sleep function for Windows
 void sleep_ms(int ms) {
-#ifdef _WIN32
-    Sleep(ms);
-#else
-    usleep(ms * 1000);
-#endif
+    Sleep(ms); 
 }
 
+// Clear screen for Windows
 void clear_screen() {
-#ifdef _WIN32
     system("cls");
-#else
-    system("clear");
-#endif
 }
 
 
@@ -182,3 +172,4 @@ int main() {
     }
     return 0;
 }
+
